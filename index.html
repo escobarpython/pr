@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>calcpr @escobarpython</title>
+  <title>.fun/pr</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -459,6 +459,26 @@ function calcular() {
     </div>
     <span class="result-tag">${tag}</span>`;
 }
+</script>
+
+<script type="module">
+  import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+  const SUPABASE_URL = 'https://betatgjtgpltadjqyxpu.supabase.co';
+  const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJldGF0Z2p0Z3BsdGFkanF5eHB1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODMwOTkyNjcsImV4cCI6MjA5ODY3NTI2N30.hcCbqSq-9v9IjhdrBof2Q7TIojXxh3HT4KpOOEn8Fp0';
+
+  try {
+    const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    supabase
+      .from('page_views')
+      .insert({
+        page: 'calculadora-pr',
+        referrer: document.referrer,
+        user_agent: navigator.userAgent
+      })
+      .then(() => {})
+      .catch(() => {});
+  } catch (e) {}
 </script>
 
 </body>
