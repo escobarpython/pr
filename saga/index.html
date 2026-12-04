@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Saga da Calculadora: um jogo desenhado à mão sobre o fim da Calculadora de PR.">
+  <title>Saga da Calculadora</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="audio.js" defer></script>
+  <script src="dialogues.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <div class="frame">
+    <canvas id="game" width="960" height="540" aria-label="Saga da Calculadora"></canvas>
+    <div class="touch" id="touch" aria-hidden="true">
+      <div class="pad left">
+        <button data-k="left">◀</button>
+        <button data-k="right">▶</button>
+      </div>
+      <div class="pad right">
+        <button data-k="jump">▲</button>
+        <button data-k="dash">Q</button>
+        <button data-k="talk">E</button>
+        <button data-k="magic">K</button>
+        <button data-k="knife">J</button>
+        <button data-k="rock">L</button>
+        <button data-k="head">H</button>
+      </div>
+    </div>
+  </div>
+  <nav class="links">
+    <a href="../">Calculadora</a>
+    <a href="../rip/">Memorial</a>
+  </nav>
+</body>
+</html>

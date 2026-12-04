@@ -116,6 +116,13 @@
 
     .field input[type="number"]::placeholder { color: #bbb; }
 
+    .hint {
+      margin-top: 8px;
+      font-size: 11px;
+      line-height: 1.4;
+      color: #777;
+    }
+
     /* Semifinal display */
     .semifinal-bar {
       margin-top: 14px;
@@ -305,13 +312,26 @@
       .field input[type="number"] { font-size: 16px; padding: 11px; }
     }
   </style>
+  <link rel="stylesheet" href="aviso.css">
+  <script src="aviso.js" defer></script>
 </head>
 <body>
+
+<aside class="shutdown-notice" id="shutdown-notice" aria-labelledby="shutdown-title">
+  <button class="shutdown-close" type="button" aria-label="Fechar aviso de encerramento">×</button>
+  <h2 id="shutdown-title">Aviso de encerramento</h2>
+  <p>A Calculadora de PR se despede em <time datetime="2026-12-16T00:00:00-03:00">16/12/2026</time>. Com as mudanças na Rede Marista, ela deixou de ser necessária. Obrigado por esses três anos!</p>
+  <div class="shutdown-footer">
+    <a href="rip/">Visitar o memorial</a>
+    <a href="saga/">Jogar a saga</a>
+    <span id="shutdown-timer" role="timer" aria-live="off"></span>
+  </div>
+</aside>
 
 <div class="card">
 
   <div class="card-header">
-    <h1>Calculadora de PR</h1>
+    <h1 tabindex="-1">Calculadora de PR</h1>
     <p>Descubra quanto precisa tirar na prova de recuperação</p>
   </div>
 
@@ -342,6 +362,17 @@
     <div class="track-wrap">
       <div class="track-fill" id="sf-track"></div>
     </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">1º Semestre</div>
+    <div class="input-row cols-1">
+      <div class="field">
+        <label for="s1">Nota final do 1º semestre / 10</label>
+        <input type="number" id="s1" min="0" max="10" step="0.1" placeholder="—">
+      </div>
+    </div>
+    <p class="hint">Os dois semestres precisam somar 14. Se tirou 9 no 1º, a meta do 2º é 5. Deixe vazio para usar a meta padrão de 7.</p>
   </div>
 
   <div class="section">
@@ -394,11 +425,15 @@ function calcular() {
   const tg  = parseFloat(document.getElementById('tg').value)  || 0;
   const pic = parseFloat(document.getElementById('pic').value) || 0;
   const pe  = parseFloat(document.getElementById('pe').value)  || 0;
+  // Campo vazio = considera 7 no 1º semestre (meta de 7 no 2º)
+  const s1  = parseFloat(document.getElementById('s1').value);
+  const temSem1 = !Number.isNaN(s1);
+  const sem1 = temSem1 ? s1 : 7;
 
   const res = document.getElementById('resultado');
 
-  if (p1 > 3 || p2 > 3 || ti > 1 || tg > 1.5 || pic > 1.5 || pe > 0.5 ||
-      [p1,p2,ti,tg,pic,pe].some(v => v < 0)) {
+  if (p1 > 3 || p2 > 3 || ti > 1 || tg > 1.5 || pic > 1.5 || pe > 0.5 || sem1 > 10 ||
+      [p1,p2,ti,tg,pic,pe,sem1].some(v => v < 0)) {
     res.className = 'result show fail';
     res.innerHTML = `
       <div class="result-headline">Valores fora dos limites</div>
@@ -412,7 +447,14 @@ function calcular() {
   const extras     = tg + pic + pe;
   const notaAtual  = semifinal + extras;
 
-  if (notaAtual >= 7.0) {
+  // As duas médias semestrais precisam somar 14: a meta do 2º semestre é 14 − 1º semestre
+  const meta = 14 - sem1;
+  const linhaSem1 = temSem1
+    ? `<div class="result-row"><span>1º semestre</span><span class="val">${sem1.toFixed(2)}</span></div>
+      <div class="result-row"><span>Meta do 2º semestre (14 − ${sem1.toFixed(2)})</span><span class="val">${meta.toFixed(2)}</span></div>`
+    : '';
+
+  if (notaAtual >= meta) {
     res.className = 'result show ok';
     res.innerHTML = `
       <div class="pr-track-wrap"><div class="pr-track-fill" style="width:100%"></div></div>
@@ -420,24 +462,26 @@ function calcular() {
       <div class="result-rows">
         <div class="result-row"><span>Semifinal (P1+P2+T.I)</span><span class="val">${semifinal.toFixed(2)} / 7</span></div>
         <div class="result-row"><span>Adicionais (T.G+PIC+P.E)</span><span class="val">+${extras.toFixed(2)}</span></div>
-        <div class="result-row"><span>Nota final</span><span class="val">${notaAtual.toFixed(2)}</span></div>
+        ${linhaSem1}
+        <div class="result-row"><span>Nota final do 2º semestre</span><span class="val">${notaAtual.toFixed(2)}</span></div>
       </div>
       <span class="result-tag">Parabéns</span>`;
     return;
   }
 
-  // PR = 2 × (7.0 − extras) − semifinal
-  const pr = 2 * (7.0 - extras) - semifinal;
+  // 2º semestre = (semifinal + PR) / 2 + extras  →  PR = 2 × (meta − extras) − semifinal
+  const pr = 2 * (meta - extras) - semifinal;
 
   if (pr > 7) {
     const pct = Math.min(pr / 7 * 100, 100);
     res.className = 'result show fail';
     res.innerHTML = `
       <div class="pr-track-wrap"><div class="pr-track-fill" style="width:${pct}%"></div></div>
-      <div class="result-headline">Impossível fechar 7.0 — precisaria de ${pr.toFixed(2)} na PR</div>
+      <div class="result-headline">Impossível atingir a meta — precisaria de ${pr.toFixed(2)} na PR</div>
       <div class="result-rows">
         <div class="result-row"><span>Semifinal (P1+P2+T.I)</span><span class="val">${semifinal.toFixed(2)} / 7</span></div>
         <div class="result-row"><span>Adicionais (T.G+PIC+P.E)</span><span class="val">+${extras.toFixed(2)}</span></div>
+        ${linhaSem1}
         <div class="result-row"><span>PR máxima possível</span><span class="val">7.0</span></div>
       </div>
       <span class="result-tag">Reprovado</span>`;
@@ -455,7 +499,8 @@ function calcular() {
     <div class="result-rows">
       <div class="result-row"><span>Semifinal (P1+P2+T.I)</span><span class="val">${semifinal.toFixed(2)} / 7</span></div>
       <div class="result-row"><span>Adicionais (T.G+PIC+P.E)</span><span class="val">+${extras.toFixed(2)}</span></div>
-      <div class="result-row"><span>Nota após PR</span><span class="val">7.00</span></div>
+      ${linhaSem1}
+      <div class="result-row"><span>Nota do 2º semestre após PR</span><span class="val">${meta.toFixed(2)}</span></div>
     </div>
     <span class="result-tag">${tag}</span>`;
 }

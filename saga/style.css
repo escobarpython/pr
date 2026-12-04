@@ -1,0 +1,19 @@
+:root { color-scheme: dark; --serif: "EB Garamond", Garamond, Georgia, serif; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+body { display: grid; place-items: center; font-family: var(--serif); color: #e8e4da; -webkit-user-select: none; user-select: none; touch-action: none; }
+
+.frame { position: relative; width: min(100vw, calc(100svh * 16 / 9)); aspect-ratio: 16 / 9; }
+canvas { display: block; width: 100%; height: 100%; background: #000; image-rendering: auto; outline: none; }
+
+.links { position: fixed; top: max(8px, env(safe-area-inset-top)); left: 10px; z-index: 5; display: flex; gap: 14px; font-size: 0.95rem; }
+.links a { color: #8a867c; text-underline-offset: 0.25em; text-decoration-color: #333; }
+.links a:hover { color: #fff; }
+
+.touch { display: none; position: absolute; inset: auto 0 0 0; padding: 0 10px 10px; justify-content: space-between; align-items: flex-end; pointer-events: none; }
+.pad { display: flex; gap: 8px; flex-wrap: wrap; pointer-events: auto; }
+.pad.right { max-width: 52%; justify-content: flex-end; }
+.touch button { width: 54px; height: 54px; border: 1.5px solid #fff9; border-radius: 50%; background: #0008; color: #fff; font: 600 1.05rem var(--serif); touch-action: none; }
+.touch button:active { background: #fff; color: #000; }
+
+@media (pointer: coarse) { .touch { display: flex; } }

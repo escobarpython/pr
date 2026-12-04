@@ -1,0 +1,87 @@
+.shutdown-notice {
+  position: fixed;
+  z-index: 20;
+  inset-block-start: max(12px, env(safe-area-inset-top));
+  inset-inline: 12px;
+  width: auto;
+  max-width: 416px;
+  max-height: calc(100dvh - 24px);
+  margin-inline: auto;
+  overflow: auto;
+  padding: 16px 52px 16px 20px;
+  border: 2px solid #000;
+  border-radius: 0;
+  background: #000;
+  color: #fff;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.shutdown-notice[hidden] {
+  display: none;
+}
+
+.shutdown-notice h2 {
+  margin-bottom: 6px;
+  color: #aaa;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+.shutdown-notice time {
+  font-weight: 700;
+}
+
+.shutdown-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 14px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #333;
+  font-size: 12px;
+}
+
+.shutdown-footer a {
+  color: inherit;
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+#shutdown-timer {
+  color: #aaa;
+  font-variant-numeric: tabular-nums;
+}
+
+.shutdown-notice .shutdown-close {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #aaa;
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1;
+  text-transform: none;
+}
+
+.shutdown-notice .shutdown-close:hover {
+  background: transparent;
+  color: #fff;
+}
+
+.shutdown-notice :focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}

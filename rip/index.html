@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Calculadora de PR, 2023–2026. O funeral será acompanhado pelo Instagram.">
+  <meta property="og:title" content="Calculadora de PR · 2023–2026">
+  <meta property="og:description" content="Três anos fazendo as contas. O funeral será acompanhado pelo Instagram.">
+  <title>Luto · Calculadora de PR · 2023–2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-scene="1">
+  <div class="scene" id="scene" data-scene="1">
+    <canvas class="rain" id="rain" aria-hidden="true"></canvas>
+
+    <div class="clouds" aria-hidden="true">
+      <div class="cloud" style="--top:5%;  --w:clamp(190px,24vw,340px); --dur:170s; --delay:-20s;  --rx:-18vw"><img src="assets/cloud-1.png" alt=""></div>
+      <div class="cloud" style="--top:13%; --w:clamp(150px,17vw,250px); --dur:230s; --delay:-150s; --rx:26vw"><img class="flip" src="assets/cloud-2.png" alt=""></div>
+      <div class="cloud" style="--top:2%;  --w:clamp(210px,28vw,400px); --dur:200s; --delay:-95s;  --rx:6vw"><img src="assets/cloud-2.png" alt=""></div>
+      <div class="cloud" style="--top:8%;  --w:clamp(170px,20vw,290px); --dur:210s; --delay:-175s; --rx:38vw"><img class="flip" src="assets/cloud-2.png" alt=""></div>
+    </div>
+
+    <div class="world" id="world">
+
+      <!-- cena 1: o túmulo -->
+      <section class="panel" id="panel-1" aria-label="Cena 1: o túmulo">
+        <img class="bg bg-1" src="assets/bg-1.png" alt="">
+        <div class="ground" aria-hidden="true"></div>
+
+        <svg class="grave" viewBox="0 0 100 150" aria-hidden="true">
+          <g class="sketch">
+            <ellipse cx="50" cy="125" rx="42" ry="9" fill="#000"/>
+            <path d="M50 22V122M30 46H70" fill="none"/>
+          </g>
+        </svg>
+
+        <svg class="tomb" id="tomb" viewBox="0 0 380 380" role="img" aria-label="Lápide: RIP. Calculadora de PR do Escobar, 2023 a 2026.">
+          <defs>
+            <filter id="wobble" x="-5%" y="-5%" width="110%" height="110%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="7" result="n"/>
+              <feDisplacementMap in="SourceGraphic" in2="n" scale="4"/>
+            </filter>
+          </defs>
+          <g class="sketch" filter="url(#wobble)">
+            <ellipse cx="190" cy="334" rx="172" ry="26" fill="#000"/>
+            <path d="M100 324C96 232 100 140 124 82C140 46 166 28 190 28C214 28 240 46 256 82C280 140 284 232 280 324" fill="#000"/>
+          </g>
+          <image href="assets/rip.png" x="140" y="66" width="100" height="72"/>
+          <g class="engraving">
+            <text x="190" y="176">calculadora</text>
+            <text x="190" y="198">de pr do</text>
+            <text x="190" y="220">escobar</text>
+            <text x="190" y="276" class="years">2023 – 2026</text>
+          </g>
+        </svg>
+
+        <button class="flores" id="flores" type="button" aria-label="Deixar uma flor no túmulo">
+          <img class="n" src="assets/flores.png" alt="" width="239" height="78">
+          <img class="h" src="assets/flores-hover.png" alt="" width="239" height="78">
+        </button>
+
+        <canvas class="petals" id="petals" aria-hidden="true"></canvas>
+      </section>
+
+      <!-- cena 2: o banco -->
+      <section class="panel" id="panel-2" aria-label="Cena 2: o banco à beira do lago" inert>
+        <img class="bg bg-2" src="assets/bg-2.png" alt="">
+        <img class="tree tree-big" src="assets/tree-big.png" alt="">
+        <img class="tree tree-small" src="assets/tree-small.png" alt="">
+
+        <div class="park">
+          <svg viewBox="170 -90 510 380" aria-hidden="false">
+            <image href="assets/bench.png" x="200" y="148" width="269" height="130"/>
+            <g class="man" id="man" role="button" tabindex="0" aria-label="Falar com o homem sentado no banco">
+              <image id="man-1" href="assets/man-body-1.png" x="214" y="165.7" width="165.8" height="102.1"/>
+              <image id="man-2" href="assets/man-body-2.png" x="214" y="165.7" width="165.8" height="102.1" opacity="0"/>
+              <image id="head-drawn" href="assets/man-head.png" x="236.2" y="88" width="91" height="86.6"/>
+              <image id="head-photo" href="assets/head-photo.png" x="243" y="73" width="76" height="101.9" opacity="0"/>
+            </g>
+            <image id="prop" href="assets/umbrella.png" x="372" y="116" width="65" height="107" visibility="hidden"/>
+          </svg>
+          <div class="speech" id="speech" hidden>
+            <img src="assets/bubble.png" alt="">
+            <p id="speech-text" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <button class="arrow arrow-right" id="go-right" type="button" aria-label="Ir para a próxima cena">
+      <img src="assets/arrow-right.png" alt="" width="88" height="77">
+    </button>
+    <button class="arrow arrow-left" id="go-left" type="button" aria-label="Voltar para a cena anterior" hidden>
+      <img src="assets/arrow-left.png" alt="" width="95" height="80">
+    </button>
+
+    <div class="choices" id="choices" role="group" aria-label="Responder ao homem" hidden>
+      <button type="button" data-choice="want">pq eu quero</button>
+      <button type="button" data-choice="rude">me da o guarda chuva seu <span class="censor" role="img" aria-label="[censurado]"></span></button>
+    </div>
+
+    <div class="bag" id="bag" hidden>
+      <button class="slot" id="slot" type="button" aria-pressed="false" aria-label="Guarda-chuva (clique para abrir)" title="Guarda-chuva">
+        <img class="frame" src="assets/slot.png" alt="">
+        <img class="item" id="slot-item" src="assets/umbrella.png" alt="">
+      </button>
+    </div>
+
+    <img class="umbrella-fx" id="umbrella-fx" src="assets/canopy.png" alt="" aria-hidden="true">
+  </div>
+
+  <main class="info" id="info">
+    <h1><img src="assets/luto.png" alt="Luto" width="161" height="55"></h1>
+    <div class="details">
+      <p class="when">O funeral será em <time datetime="2026-12-15">15 de dezembro</time>.<br>Acompanhe pelo Instagram.</p>
+      <a class="instagram" href="https://www.instagram.com/escobarpython/" target="_blank" rel="noopener noreferrer">@escobarpython</a>
+      <p class="countdown" id="countdown" data-until="2026-12-16T00:00:00-03:00"></p>
+    </div>
+  </main>
+
+  <footer>
+    <a href="../">Voltar à calculadora</a>
+    <a href="../saga/" class="saga">Jogar a Saga da Calculadora</a>
+  </footer>
+</body>
+</html>
