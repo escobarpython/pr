@@ -99,16 +99,16 @@ const D = {
     b: ['pronto. vida cheia. a conta espera.', [END], 'rest'],
   },
 
-  /* ---- o gigante / Gilgomte ---- */
+  /* ---- o gigante / Lucas ---- */
   giant: {
-    a: ['ah. você chegou. sabe quantas contas eu fiz até aqui?', [['quantas?', 'b'], ['quem é você?', 'c'], ['você é a planilha?', 'p']]],
+    a: ['ah. você chegou. sabe quantas contas eu fiz até aqui?', [['quantas?', 'b'], ['foi você que fez?', 'c'], ['você é a planilha?', 'p']]],
     b: ['todas. de todo mundo. P1, P2, IAF, PR. de madrugada. três anos.', [['sozinho?', 'd'], ['por quê?', 'e']]],
-    c: ['gilgomte. o gigante. fiz a calculadora. ninguém sabe meu nome.', [['fez sozinho?', 'd'], ['prazer, gilgomte.', 'f']]],
+    c: ['sim. eu criei a calculadora. meu nome é lucas. ninguém sabe meu nome.', [['fez sozinho?', 'd'], ['prazer, lucas.', 'f']]],
     d: ['sozinho. ninguém pediu. eu só não queria ver ninguém chorar por 6,9.', [['e aí?', 'g']]],
     e: ['porque a conta não fechava pra ninguém. aí eu fechava. todo dia.', [['e aí?', 'g']]],
     f: ['...prazer? ninguém nunca disse isso. espera. deixa eu te mostrar.', [['esse é você?', 'h']], 'face'],
     g: ['fecharam. sem avisar. um aviso no site, uma contagem regressiva. dia 16.', [['a escola mudou.', 'i'], ['sinto muito.', 'j']]],
-    h: ['meu rosto de verdade. o gigante era só pra ninguém ver que eu tava cansado.', [['você tá cansado?', 'j'], ['o que aconteceu?', 'g']]],
+    h: ['sim. sou eu. o lucas. o gigante era só pra ninguém ver que eu tava cansado.', [['você tá cansado?', 'j'], ['o que aconteceu?', 'g']]],
     i: ['eu sei. ninguém precisa mais. é isso que dói. não ser mais necessário.', [['você foi necessário.', 'k'], ['acontece.', 'l']]],
     j: ['sente nada. todo mundo usou e ninguém agradeceu. nem um "valeu".', [['valeu, então.', 'k'], ['agora é tarde.', 'l']], 'face'],
     k: ['...bonito. mas a conta ainda não fechou. falta uma parcela.', [['qual?', 'm']]],
@@ -117,7 +117,7 @@ const D = {
     n: ['não tem essa opção, parceiro. eu programei. só tem igual.', [['bora, então.', 'o']]],
     o: ['ENTÃO VEM CÁ.', [['(lutar)', null, 'grab']], 'shake'],
     p: ['PLANILHA?? PLANILHA???', [['foi mal!', 'q'], ['planilha.', 'r']], 'shakeBig'],
-    q: ['TRÊS ANOS. FÓRMULA. MADRUGADA. E É PLANILHA. ...respira, gilgomte.', [['quem é você, então?', 'c']]],
+    q: ['TRÊS ANOS. FÓRMULA. MADRUGADA. E É PLANILHA. ...respira, lucas.', [['foi você que fez?', 'c']]],
     r: ['...ok. sem conversa. ENTÃO VEM CÁ.', [['(lutar)', null, 'grab']], ['face', 'shake']],
   },
   mid1: {
@@ -127,8 +127,8 @@ const D = {
     a: ['se é pra acabar, acaba dentro da minha calculadora.', [['(ser puxado)', null]]],
   },
   bossEnd: {
-    a: ['acabou. a conta fechou... em sete, claro. sempre foi sete.', [['obrigado, gilgomte.', 'b'], ['acabou mesmo?', 'c'], ['planilha.', 'd']]],
-    b: ['...ninguém nunca tinha me dito isso.', [['três anos. valeu.', 'e']], 'thanks'],
+    a: ['acabou. a conta fechou... em sete, claro. sempre foi sete.', [['obrigado, lucas.', 'b'], ['acabou mesmo?', 'c'], ['planilha.', 'd']]],
+    b: ['...três anos e ninguém nunca tinha me dito isso.', [['três anos. valeu.', 'e']], 'thanks'],
     c: ['acabou. dia 16 ninguém mais abre. mas alguém lembrou. isso conta.', [['obrigado.', 'b'], ['vai ficar bem?', 'f']]],
     d: ['...você é cruel, sabia. mas tudo bem. até isso dá sete.', [END]],
     e: ['fala pro cara lá de cima pegar o guarda-chuva. a chuva dele acabou.', [['pode deixar.', 'f']], 'umbrellaUp'],
@@ -151,8 +151,8 @@ const HEAD_TIPS = {
 
 /* falas soltas durante a luta (aparecem como aviso) */
 const BARKS = {
-  start: 'gilgomte bloqueia o caminho.',
-  p1: ['gilgomte tá recalculando.', 'cheiro de café de madrugada.', 'o chão tem marca de borracha.'],
+  start: 'lucas bloqueia o caminho.',
+  p1: ['lucas tá recalculando.', 'cheiro de café de madrugada.', 'o chão tem marca de borracha.'],
   p2: ['você acha que eu não sei dividir por dois?'],
   head1: ['ISSO É UMA CABEÇA??', '(cabeça) piriquituxos.'],
   head2: ['(cabeça) SEGUROOOOU.', 'quem fala SEGUROU numa hora dessas??'],

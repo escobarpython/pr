@@ -172,7 +172,6 @@ button { font: inherit; color: inherit; }
 .man.shake { animation: shake 500ms linear; }
 #head-photo { transform-box: fill-box; transform-origin: 50% 100%; }
 #head-photo.on { opacity: 1; animation: headpop 480ms cubic-bezier(.2, 1.7, .4, 1) both; }
-#head-photo.yap { animation: yap 260ms ease-in-out; }
 .scene.frozen .cloud { animation-play-state: paused; }
 
 @keyframes shake {

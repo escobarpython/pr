@@ -209,26 +209,14 @@ function drawDialogBox() {
   });
 }
 
-/* ---------- bocas: abrem e fecham enquanto o texto aparece ---------- */
 const typing = () => dlg.active && dlg.shown < dlg.t.length;
 const speaking = id => dlg.active && dlg.sid === id;
-
-function mouth(x, y, size) {
-  const open = typing() ? 0.5 + 0.5 * Math.sin(G.t * 17) : 0.08;
-  const w = size, h = size * (0.2 + 0.6 * open);
-  ctx.save(); ctx.translate(x, y);
-  ctx.fillStyle = '#000'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2.5;
-  ctx.beginPath(); ctx.ellipse(0, 0, w / 2, h / 2, 0, 0, 7); ctx.fill(); ctx.stroke();
-  if (open > 0.4) { ctx.beginPath(); ctx.ellipse(0, h * 0.2, w * 0.24, h * 0.2, 0, 0, Math.PI); ctx.stroke(); }   // a língua
-  ctx.restore();
-}
 
 /* a cabeça do Guadalupe flutua perto de Tom e dá pra conversar com ela (H) */
 function drawCompanion() {
   if (!G.head) return;
   const x = tom.x - cam - tom.face * 50, y = tom.y - 150 + Math.sin(G.t * 3) * 6;
   spr('head-photo', x, y, { h: 56, ay: 0.5, rot: Math.sin(G.t * 2) * 0.12, a: 0.95 });
-  if (speaking('head')) mouth(x, y + 11, 17);
 }
 function headTip(root) {
   if (G.hp <= 1) return 'low';
@@ -309,7 +297,6 @@ function drawTom(sx = tom.x - cam, sy = tom.y) {
   for (const g of tom.trail) spr(n, g.x - cam, g.y, { h, flip: g.flip, a: g.t * 1.6 });
   if (tom.inv > 0 && tom.dash <= 0 && Math.floor(tom.inv * 14) % 2) return;
   spr(n, sx, sy, { h, flip: tomFlip(), rot: tom.rot, a: tom.alpha });
-  if (speaking('tom')) mouth(sx, sy - h * 0.52, 20);
   if (tom.arm > 0) spr('tom-arm', sx + tom.face * 40 * tom.sc, sy - 74 * tom.sc, { h: 30, flip: tom.face < 0, a: Math.min(1, tom.arm * 8) });
 }
 
@@ -479,7 +466,6 @@ function drawTalkers(list, gAt) {
     const gy = gAt(t.x) + (t.dy ?? 6) - bob - hop;
     const wx = G.wob[t.id] > G.t ? Math.sin(G.t * 60) * 5 : 0;
     if (!t.noDraw) spr(t.n, t.x - cam + wx, gy, { h: t.h, flip: t.flip });
-    if (say && !t.noDraw) mouth(t.x - cam, gy - t.h * (t.mouthY ?? 0.45), clamp(t.h * 0.24, 16, 40));
   }
 }
 
@@ -563,13 +549,11 @@ scenes.surface = {
     chalkLine(cam, cam + W, () => GY + 2);
     drawTalkers(surfTalkers, () => GY);
     spr('pillar', SURF.portalX - cam, GY + 16, { h: 300, a: 0.9 });                 // o portal: o cilindro de onde Tom sai
-    if (speaking('portal')) mouth(SURF.portalX - cam, GY - 150, 38);
     spr('cave-arch', SURF.archX - cam, GY + 4, { h: 290 });
     spr('pit', SURF.pitX - cam, GY + 8, { w: 120, ay: 0.5 });
     spr('bench', SURF.manX - cam, GY + 12, { w: 270 });
     const wob = this.manPose ? Math.sin(G.t * 40) * 2 : 0;
     spr(this.state === 'jump' || this.manPose ? 'man-2' : 'man-1', SURF.manX - cam - 30 + wob, GY + 6, { h: 140 });
-    if (speaking('man')) mouth(SURF.manX - cam - 43 + wob, GY - 82, 24);
     drawTom();
     if (this.state === 'walk' && !this.manDone && tom.x < 700 && this.t > 3) spr('arrow-right', W - 70, GY - 90, { w: 60 + Math.sin(this.t * 6) * 6, ay: 0.5, a: 0.8 });
     if (this.near && !dlg.active && this.state === 'walk') hint('E', this.near.x - cam, GY - this.near.h - 24);
@@ -623,11 +607,11 @@ const caveTalkers = [
   { id: 'flor1', n: 'flower-1', x: 700, h: 100, tree: D.caveFlower, name: 'Flor' },
   { id: 'pedra1', n: 'rock', x: 1200, h: 70, tree: D.rock, name: 'Pedra', gives: true },
   { id: 'pilar1', n: 'pillar', x: 2850, h: 330, range: 140, tree: D.pillar, name: 'Pilar' },
-  { id: 'hat1', n: 'hatman', mouthY: 0.74, x: 3250, h: 178, tree: D.hat1, name: 'Homem do Chapéu' },
+  { id: 'hat1', n: 'hatman', x: 3250, h: 178, tree: D.hat1, name: 'Homem do Chapéu' },
   { id: 'banco1', n: 'bench', x: 4000, h: 90, dy: 8, tree: D.bench, name: 'Banco' },
   { id: 'guarda', n: 'umbrella', x: 4500, h: 120, tree: D.umbrella, name: 'Guarda-chuva', dy: 4 },
   { id: 'flor2', n: 'flower-4', x: 6000, h: 110, tree: D.caveFlower, name: 'Flor' },
-  { id: 'hat2', n: 'hatman', mouthY: 0.74, x: 6500, h: 178, tree: D.hat2, name: 'Homem do Chapéu' },
+  { id: 'hat2', n: 'hatman', x: 6500, h: 178, tree: D.hat2, name: 'Homem do Chapéu' },
   { id: 'pedra2', n: 'rock', x: 7050, h: 76, tree: D.rock, name: 'Pedra', gives: true },
   { id: 'banco2', n: 'bench', x: 7450, h: 90, dy: 8, tree: D.bench, name: 'Banco' },
   { id: 'pilar2', n: 'pillar', x: 9350, h: 330, range: 140, tree: D.pillar, name: 'Pilar' },
@@ -755,12 +739,10 @@ function drawGiant(cx, bottom, h, o = {}) {
   const hc = { x: left + GI.headCx * k, y: top + GI.headCy * k };
   if (o.face === 'drawn') {
     spr('giant-head', left + GI.headX * k, top, { s: k, ax: 0, ay: 0, a: al });
-    if (speaking('giant')) mouth(left + (GI.headX + 132) * k, top + 162 * k, 62 * k);
   }
   if (o.face === 'photo') {
     const fh = 232 * k * (o.pop ?? 1);
     spr('giant-photo', hc.x, hc.y, { h: fh, ay: 0.5, a: al });
-    if (speaking('giant') && (o.pop ?? 1) > 0.9) mouth(hc.x, hc.y + fh * 0.2, fh * 0.27);   // a boca da foto vira um buraco que fala
   }
   ctx.restore();
   return hc;
@@ -780,7 +762,7 @@ scenes.void = {
       sfx('face');
       const hc = this.hc || { x: 680, y: 190 };
       this.flyHead = { x: hc.x + cam, y: hc.y, vx: -260, vy: -520, rot: 0, vr: -7 }; this.face = 'none'; shake(14);
-      dlg.who = 'Gilgomte';                                   // ao revelar o rosto, ele ganha nome
+      dlg.who = 'Lucas';                                      // ao revelar o rosto, ele ganha nome
       setTimeout(() => { this.face = 'photo'; this.pop = 0; }, 900);
     }
     if (ev === 'shake') { this.shk = 3; shake(6); sfx('shake'); }
@@ -905,7 +887,7 @@ scenes.boss = {
   /* conversa no meio da luta: pausa tudo */
   midTalk(tree, cb) {
     this.atk = null; this.orbs = []; this.rocks = []; this.punches = [];
-    talk(tree, 'Gilgomte', 'a', () => { this.next = 1; if (cb) cb(); }, 'giant');
+    talk(tree, 'Lucas', 'a', () => { this.next = 1; if (cb) cb(); }, 'giant');
   },
   startPull() { sfx('grab'); this.state = 'pull'; this.pullT = 0; this.pullX = clamp(tom.x, 110, 690); tom.vx = 0; tom.rot = 0; this.atk = null; },
   enterCalc() {
@@ -970,7 +952,7 @@ scenes.boss = {
       if (this.pullT > 1.95) this.enterCalc();
     } else if (this.state === 'down') {
       this.endT += dt; moveTom(dt, { canMove: false, minX: 90, maxX: 860, groundAt: () => ARENA.gy, plats: this.plats() });
-      if (this.endT > 2.4 && !this.talked) { this.talked = true; talk(D.bossEnd, 'Gilgomte', 'a', () => goScene(scenes.fim), 'giant'); }
+      if (this.endT > 2.4 && !this.talked) { this.talked = true; talk(D.bossEnd, 'Lucas', 'a', () => goScene(scenes.fim), 'giant'); }
     }
     updateShots(dt, () => this.targets(), () => ARENA.gy);
 
@@ -1101,7 +1083,7 @@ scenes.boss = {
     ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.strokeRect(bx, by, bw, 18);
     ctx.fillStyle = '#fff'; ctx.fillRect(bx + 3, by + 3, (bw - 6) * (this.hp / BOSS.hpMax), 12);
     ctx.fillStyle = '#000'; for (const m of [BOSS.p2, BOSS.p3]) ctx.fillRect(bx + 3 + (bw - 6) * (m / BOSS.hpMax) - 1, by + 1, 2, 16);
-    ctx.font = FONT(16); ctx.fillStyle = '#8a867c'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText('GILGOMTE', bx + bw / 2, by + 40);
+    ctx.font = FONT(16); ctx.fillStyle = '#8a867c'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText('LUCAS', bx + bw / 2, by + 40);
     hud(true); drawToasts(1 / 60, 182); drawDialog();
     if (G.over) overGame();
   },

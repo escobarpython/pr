@@ -23,7 +23,7 @@
 | **Homem Sentado** | Está na superfície, perto da caverna. "Era o cara da conta", enlouqueceu, vê chuva em tudo e quer um guarda-chuva (é o homem do memorial). Manda o Tom pular no buraco. |
 | **Homem do Chapéu** | Aparece duas vezes na caverna. Anota "os números que sobram". Explica a cabeça e os controles. |
 | **A Cabeça do Guadalupe** | Item e companheira: a cabeça que o Homem Sentado jogou fora. Dá dicas quando o jogador aperta H. "Gosto de correr", "piriquituxos". Na luta, pode ser arremessada no gigante. |
-| **O Gigante / Gilgomte** | O chefe final. Fez a calculadora sozinho, de madrugada, por três anos ("fiz a conta de todo mundo"). Fica magoado porque ninguém agradeceu e porque fecharam a calculadora sem avisar. Primeiro aparece com um rosto de gigante, depois mostra o "rosto de verdade" (uma foto). Fica furioso se alguém chama a calculadora de "planilha". |
+| **O Gigante / Lucas** | O chefe final. Fez a calculadora sozinho, de madrugada, por três anos ("fiz a conta de todo mundo"). Fica magoado porque ninguém agradeceu e porque fecharam a calculadora sem avisar. Primeiro aparece com um rosto de gigante, depois mostra o "rosto de verdade" (uma foto). Fica furioso se alguém chama a calculadora de "planilha". |
 | **NPCs-objeto** | Placa, Árvore Grande, Árvore Velha, Flores, Pedra (dá pedras para arremessar), Flores da caverna, Pilar, Banco (cura e salva o progresso), Guarda-chuva (que está guardado "para o cara lá em cima"). |
 
 ## 4. Estrutura do jogo (cenas em ordem)
@@ -32,7 +32,7 @@
 2. **Superfície** (andando para a direita): o Tom sai do portal → Placa ("CAVERNA → a conta não fecha, cuidado") → Árvore Grande → Flores → Árvore Velha → Pedra → Flores → **Homem Sentado**. Depois da conversa com ele, aparece "entre na caverna" e o Tom pula no buraco.
 3. **A Queda** (cerca de 25 s): o Tom cai e tem **5 pensamentos** com escolhas ("caramba, isso é fundo", "a conta não fecha, né", "tem uma luz lá embaixo…").
 4. **Caverna**: a mão do Tom "acorda" (magia, tecla K). Ele encontra a faca, pedras e a **cabeça do Guadalupe**. Fala com o Homem do Chapéu (duas vezes), o Guarda-chuva, Flores, Pilar e Banco. Há **3 ondas de morcegos** (3, 5 e 8 morcegos).
-5. **O Vazio**: um lugar sem fim, só chão. O gigante cresce a cada passo, e o **diálogo principal com o Gigante/Gilgomte** acontece aqui. Termina em "ENTÃO VEM CÁ." e começa a luta.
+5. **O Vazio**: um lugar sem fim, só chão. O gigante cresce a cada passo, e o **diálogo principal com o Gigante/Lucas** acontece aqui. Termina em "ENTÃO VEM CÁ." e começa a luta.
 6. **Chefe** (3 fases):
    - Fase 1: socos, pancadas no chão, orbes e pedras. No meio, ele fala "ai. tá doendo mesmo. agora eu fiquei sério."
    - Fase 2: fica mais rápido. Fala "se é pra acabar, acaba dentro da minha calculadora".
