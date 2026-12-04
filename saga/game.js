@@ -3,6 +3,7 @@
    SAGA DA CALCULADORA — um jogo separado, feito com os sprites desenhados à mão
    ===================================================================== */
 
+const TOUCH = matchMedia('(pointer: coarse)').matches;   // celular/tablet: troca textos de teclado por botões
 const W = 960, H = 540, GY = 410;            // tela lógica e altura do chão
 const cv = document.getElementById('game');
 const ctx = cv.getContext('2d');
@@ -66,6 +67,7 @@ document.querySelectorAll('#touch button').forEach(b => {
   b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); b.addEventListener('lostpointercapture', up);
 });
 
+addEventListener('contextmenu', e => { if (TOUCH) e.preventDefault(); });
 let pointer = null;   // toque/clique em coordenadas lógicas
 cv.addEventListener('pointerdown', e => {
   const r = cv.getBoundingClientRect();
@@ -98,6 +100,7 @@ function refreshTouch() {
 }
 function unlock(k) { if (!G.has[k]) { G.has[k] = true; G.pop[k] = G.t; refreshTouch(); } }
 function controlsLine() {
+  if (TOUCH) return '◀ ▶  andar     ▲  pular     ▼  descer     Q  dash     E  falar' + (G.has.magic ? '     K  mão' : '');
   return '← →  andar     ↑  pular     Q  dash     E  falar' + (G.has.magic ? '     K  mão' : '') + (G.has.knife ? '     J  faca' : '') + (G.has.rock ? '     L  pedra' : '') + (G.has.head ? '     H  cabeça' : '');
 }
 const noise = i => { const s = Math.sin(i * 12.9898) * 43758.5453; return s - Math.floor(s); };
@@ -481,7 +484,7 @@ scenes.title = {
     tom.anim = this.t * 6; tom.vx = 60; tom.onGround = true; tom.face = 1;
     drawTom(W / 2, GY);
     ctx.font = FONT(22); ctx.fillStyle = '#8a867c'; ctx.textBaseline = 'alphabetic';
-    if (Math.floor(this.t * 1.6) % 2 === 0) ctx.fillText('aperte pra começar. ou não. a conta é sua.', W / 2, 500);
+    if (Math.floor(this.t * 1.6) % 2 === 0) ctx.fillText(TOUCH ? 'toque pra começar. ou não. a conta é sua.' : 'aperte pra começar. ou não. a conta é sua.', W / 2, 500);
   },
 };
 
@@ -530,7 +533,8 @@ scenes.surface = {
       if (!talking && !this.autoTalked && tom.x > SURF.manX - 300) { this.autoTalked = true; this.cur = surfTalkers.find(t => t.id === 'man'); tom.vx = 0; talk(D.man, 'Homem Sentado', 'a', null, 'man'); }
       if (this.manDone && !dlg.active && Math.abs(tom.x - SURF.pitX) < 60) {
         this.nearPit = true;
-        if (hit('down')) { this.state = 'jump'; this.jumpT = 0; tom.vx = 0; sfx('whoosh'); }
+        const tapPit = pointer && Math.abs(pointer.x - (SURF.pitX - cam)) < 110 && pointer.y > GY - 160;
+        if (hit('down') || (TOUCH && (hit('talk') || tapPit))) { pointer = null; this.state = 'jump'; this.jumpT = 0; tom.vx = 0; sfx('whoosh'); }
       } else this.nearPit = false;
     } else if (this.state === 'jump') {
       this.jumpT += dt;
@@ -557,7 +561,7 @@ scenes.surface = {
     drawTom();
     if (this.state === 'walk' && !this.manDone && tom.x < 700 && this.t > 3) spr('arrow-right', W - 70, GY - 90, { w: 60 + Math.sin(this.t * 6) * 6, ay: 0.5, a: 0.8 });
     if (this.near && !dlg.active && this.state === 'walk') hint('E', this.near.x - cam, GY - this.near.h - 24);
-    if (this.nearPit && this.state === 'walk') hint('↓  pular', SURF.pitX - cam, GY - 120);
+    if (this.nearPit && this.state === 'walk') hint(TOUCH ? '▼  pular' : '↓  pular', SURF.pitX - cam, GY - 120);
     if (this.state !== 'emerge') hud(false);
     drawFx();
     if (this.state !== 'emerge' && this.t < 12) { ctx.font = FONT(17); ctx.fillStyle = '#8a867c'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(controlsLine(), W / 2, 64); }
@@ -637,14 +641,14 @@ scenes.cave = {
     G.under = true; G.hp = 3; cam = 0; shots.length = 0; fxs.length = 0; this.t = 0;
     Object.assign(tom, { x: 220, y: 0, vy: 0, vx: 0, face: 1, onGround: false, hidden: false, sc: 1, rot: 0, inv: 1, alpha: 1, dash: 0, trail: [] });
     this.bats = []; this.cp = 220; this.lock = null; this.cur = null; this.near = null;
-    if (!G.has.magic) { unlock('magic'); toast('sua mão acordou. aperte K.', 3.4); }
+    if (!G.has.magic) { unlock('magic'); toast(TOUCH ? 'sua mão acordou. toque em K.' : 'sua mão acordou. aperte K.', 3.4); }
     this.waves = wavesDef.map(w => ({ ...w, started: false, done: false, spawned: 0, t: 0 }));
     this.picks = pickupsDef.map(p => ({ ...p, got: (p.id === 'knife' && G.knife) || (p.id === 'head' && G.head) }));
     for (const t of caveTalkers) t.got = false;
   },
   onEv(ev) {
     if (ev === 'rest') { sfx('heal'); G.hp = 3; this.cp = tom.x; toast('progresso salvo'); }
-    if (ev === 'getHead' && !G.head) { sfx('pickup'); G.head = true; unlock('head'); const h = this.picks.find(p => p.id === 'head'); if (h) h.got = true; toast('aperte H pra pedir dica', 3.2); }
+    if (ev === 'getHead' && !G.head) { sfx('pickup'); G.head = true; unlock('head'); const h = this.picks.find(p => p.id === 'head'); if (h) h.got = true; toast(TOUCH ? 'toque em H pra pedir dica' : 'aperte H pra pedir dica', 3.2); }
     if (ev === 'rock' && this.cur && !this.cur.got) { this.cur.got = true; G.rocks = Math.min(5, G.rocks + 1); unlock('rock'); toast('pegou pedras  ·  L arremessa'); sfx('pickup'); }
   },
   targets() {
@@ -1112,7 +1116,7 @@ scenes.fim = {
     ctx.fillText(G.thanked ? 'e alguém disse obrigado.' : 'e ninguém disse obrigado. de novo.', W / 2, 238);
     ctx.globalAlpha = clamp(this.t - 1.5, 0, 1);
     ctx.font = FONT(24); ctx.fillStyle = '#fff';
-    const opts = [['voltar à calculadora', () => { location.href = '../'; }], ['ver o memorial', () => { location.href = '../rip/'; }], ['jogar de novo (Enter)', () => location.reload()]];
+    const opts = [['voltar à calculadora', () => { location.href = '../'; }], ['ver o memorial', () => { location.href = '../rip/'; }], [TOUCH ? 'jogar de novo' : 'jogar de novo (Enter)', () => location.reload()]];
     this.zones = [];
     opts.forEach(([t, go], i) => {
       const y = 310 + i * 42; ctx.fillText(t, W / 2, y);

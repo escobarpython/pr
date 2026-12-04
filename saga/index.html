@@ -15,24 +15,28 @@
   <script src="game.js" defer></script>
 </head>
 <body>
+  <main class="stage">
   <div class="frame">
     <canvas id="game" width="960" height="540" aria-label="Saga da Calculadora"></canvas>
+  </div>
     <div class="touch" id="touch" aria-hidden="true">
-      <div class="pad left">
-        <button data-k="left">◀</button>
-        <button data-k="right">▶</button>
-      </div>
-      <div class="pad right">
-        <button data-k="jump">▲</button>
-        <button data-k="dash">Q</button>
-        <button data-k="talk">E</button>
-        <button data-k="magic">K</button>
-        <button data-k="knife">J</button>
-        <button data-k="rock">L</button>
-        <button data-k="head">H</button>
-      </div>
+    <div class="pad left">
+      <button data-k="left">◀</button>
+      <button data-k="right">▶</button>
+      <button data-k="down" aria-label="descer">▼</button>
+    </div>
+    <div class="pad right">
+      <button data-k="jump">▲</button>
+      <button data-k="dash">Q</button>
+      <button data-k="talk">E</button>
+      <button data-k="magic">K</button>
+      <button data-k="knife">J</button>
+      <button data-k="rock">L</button>
+      <button data-k="head">H</button>
     </div>
   </div>
+  <p class="rotate">vire o celular pra jogar melhor ↻</p>
+  </main>
   <nav class="links">
     <a href="../">Calculadora</a>
     <a href="../rip/">Memorial</a>

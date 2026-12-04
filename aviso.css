@@ -85,3 +85,16 @@
   outline: 2px solid #fff;
   outline-offset: 2px;
 }
+
+/* celular: o aviso entra no fluxo da página e não cobre o formulário */
+@media (max-width: 600px) {
+  .shutdown-notice {
+    position: relative;
+    inset: auto;
+    max-height: none;
+    width: calc(100% - 24px);
+    margin: max(12px, env(safe-area-inset-top)) 12px 12px;
+  }
+  html, body { height: auto; }
+  body { display: flex; flex-direction: column; align-items: center; }
+}
