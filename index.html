@@ -3,7 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>.fun/pr</title>
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Calculadora de PR · 2023 — 2026. Encerrada em 16/12/2026. Obrigado a todos por todos esses anos.">
+  <meta property="og:title" content="Calculadora de PR · Encerrada · 2023 — 2026">
+  <meta property="og:description" content="A Calculadora de PR foi encerrada. Visite o cemitério e jogue a Saga da Calculadora. Obrigado a todos por todos esses anos.">
+  <title>Calculadora de PR · Encerrada · 2023 — 2026</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -30,33 +34,79 @@
       border: 2px solid #000;
     }
 
-    /* Header */
+    /* Header de luto */
     .card-header {
-      padding: 20px 24px 18px;
+      position: relative;
+      padding: 28px 24px 24px;
       border-bottom: 2px solid #000;
+      background: #000;
+      color: #fff;
+      overflow: hidden;
     }
 
-    .card-header h1 {
-      font-size: 18px;
+    /* faixa de luto no canto */
+    .ribbon {
+      position: absolute;
+      top: 16px;
+      right: -40px;
+      width: 140px;
+      padding: 4px 0;
+      transform: rotate(45deg);
+      background: #fff;
+      color: #000;
+      text-align: center;
+      font-size: 9px;
       font-weight: 700;
-      letter-spacing: -0.3px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
       line-height: 1.2;
     }
 
-    .card-header p {
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: #aaa;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 18px;
+      height: 2px;
+      background: #fff;
+    }
+
+    .card-header h1 {
+      margin-top: 12px;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.6px;
+      line-height: 1.1;
+    }
+
+    .years {
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      color: #fff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .card-header .status {
       margin-top: 4px;
       font-size: 12px;
-      color: #555;
+      color: #aaa;
     }
 
     /* Sections */
     .section {
       padding: 20px 24px;
       border-bottom: 1px solid #000;
-    }
-
-    .section:last-of-type {
-      border-bottom: none;
     }
 
     .section-label {
@@ -68,208 +118,78 @@
       margin-bottom: 14px;
     }
 
-    /* Input grid */
-    .input-row {
-      display: grid;
-      gap: 10px;
-      margin-bottom: 10px;
+    .message p {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #222;
     }
 
-    .input-row:last-child { margin-bottom: 0; }
+    .message p + p { margin-top: 12px; }
 
-    .input-row.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
-    .input-row.cols-2 { grid-template-columns: 1fr 1fr; }
-    .input-row.cols-1 { grid-template-columns: 1fr; }
+    .message strong { font-weight: 700; color: #000; }
 
-    .field { display: flex; flex-direction: column; gap: 5px; }
-
-    .field label {
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.3px;
-      color: #555;
-      text-transform: uppercase;
-    }
-
-    .field input[type="number"] {
-      width: 100%;
-      padding: 9px 11px;
-      background: #fff;
-      border: 1.5px solid #aaa;
-      border-radius: 0;
-      font: inherit;
-      font-size: 15px;
-      font-weight: 500;
-      color: #000;
-      transition: border-color 80ms;
-      -moz-appearance: textfield;
-      appearance: textfield;
-    }
-
-    .field input[type="number"]::-webkit-outer-spin-button,
-    .field input[type="number"]::-webkit-inner-spin-button { display: none; }
-
-    .field input[type="number"]:focus {
-      outline: none;
-      border-color: #000;
-    }
-
-    .field input[type="number"]::placeholder { color: #bbb; }
-
-    .hint {
-      margin-top: 8px;
-      font-size: 11px;
-      line-height: 1.4;
-      color: #777;
-    }
-
-    /* Semifinal display */
-    .semifinal-bar {
-      margin-top: 14px;
-      padding: 10px 12px;
-      background: #f5f5f5;
-      border: 1.5px solid #000;
+    /* Destinos */
+    .destinations {
       display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .destination {
+      display: grid;
+      grid-template-columns: 1fr auto;
       align-items: center;
-      justify-content: space-between;
-    }
-
-    .semifinal-bar span:first-child {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.3px;
-      text-transform: uppercase;
-      color: #555;
-    }
-
-    .semifinal-bar .value {
-      font-size: 16px;
-      font-weight: 700;
+      gap: 12px;
+      padding: 14px 16px;
+      border: 2px solid #000;
+      background: #fff;
       color: #000;
-      letter-spacing: -0.5px;
+      text-decoration: none;
+      transition: background 80ms, color 80ms;
     }
 
-    .semifinal-bar .denom {
-      font-size: 12px;
-      font-weight: 400;
-      color: #888;
-    }
-
-    /* Track bar */
-    .track-wrap {
-      margin-top: 8px;
-      height: 3px;
-      background: #e8e8e8;
-      border: 1px solid #ccc;
-    }
-
-    .track-fill {
-      height: 100%;
-      background: #000;
-      width: 0%;
-      transition: width 200ms ease;
-    }
-
-    /* Button */
-    .btn-section {
-      padding: 0 24px 20px;
-    }
-
-    button {
-      width: 100%;
-      padding: 13px 16px;
+    .destination.primary {
       background: #000;
       color: #fff;
-      border: 2px solid #000;
-      border-radius: 0;
-      font: inherit;
+    }
+
+    .destination:hover,
+    .destination:focus-visible {
+      background: #000;
+      color: #fff;
+    }
+
+    .destination.primary:hover,
+    .destination.primary:focus-visible {
+      background: #fff;
+      color: #000;
+    }
+
+    .destination:focus-visible {
+      outline: 2px solid #000;
+      outline-offset: 3px;
+    }
+
+    .destination .title {
+      display: block;
       font-size: 13px;
       font-weight: 700;
       letter-spacing: 0.5px;
       text-transform: uppercase;
-      cursor: pointer;
-      transition: background 80ms, color 80ms;
     }
 
-    button:hover {
-      background: #fff;
-      color: #000;
-    }
-
-    button:active { opacity: 0.8; }
-
-    /* Result */
-    .result {
-      margin: 0 24px 20px;
-      padding: 16px;
-      border: 2px solid #000;
-      display: none;
-    }
-
-    .result.show { display: block; }
-
-    .result.ok   { border-color: #000; background: #f0faf5; }
-    .result.warn { border-color: #000; background: #fffbf0; }
-    .result.fail { border-color: #000; background: #fff5f5; }
-
-    .result-headline {
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: -0.2px;
-      margin-bottom: 10px;
-      line-height: 1.3;
-    }
-
-    .result.ok   .result-headline { color: #065f46; }
-    .result.warn .result-headline { color: #92400e; }
-    .result.fail .result-headline { color: #991b1b; }
-
-    /* PR progress bar */
-    .pr-track-wrap {
-      height: 6px;
-      background: #e8e8e8;
-      border: 1px solid #ccc;
-      margin-bottom: 12px;
-    }
-
-    .pr-track-fill {
-      height: 100%;
-      transition: width 300ms ease;
-    }
-
-    .result.ok   .pr-track-fill { background: #059669; }
-    .result.warn .pr-track-fill { background: #d97706; }
-    .result.fail .pr-track-fill { background: #dc2626; }
-
-    .result-rows {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .result-row {
-      display: flex;
-      justify-content: space-between;
+    .destination .desc {
+      display: block;
+      margin-top: 3px;
       font-size: 12px;
-      color: #444;
+      opacity: 0.7;
     }
 
-    .result-row .val { font-weight: 600; color: #000; }
-
-    .result-tag {
-      display: inline-block;
-      margin-top: 10px;
-      padding: 3px 8px;
-      border: 1px solid currentColor;
-      font-size: 10px;
+    .destination .arrow {
+      font-size: 18px;
       font-weight: 700;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
+      line-height: 1;
     }
-
-    .result.ok   .result-tag { color: #065f46; }
-    .result.warn .result-tag { color: #92400e; }
-    .result.fail .result-tag { color: #991b1b; }
 
     /* Footer */
     .card-footer {
@@ -307,204 +227,55 @@
         border-top: none;
       }
 
-      .input-row.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
-
-      .field input[type="number"] { font-size: 16px; padding: 11px; }
+      .card-header h1 { font-size: 24px; }
     }
   </style>
-  <link rel="stylesheet" href="aviso.css">
-  <script src="aviso.js" defer></script>
 </head>
 <body>
 
-<aside class="shutdown-notice" id="shutdown-notice" aria-labelledby="shutdown-title">
-  <button class="shutdown-close" type="button" aria-label="Fechar aviso de encerramento">×</button>
-  <h2 id="shutdown-title">Aviso de encerramento</h2>
-  <p>A Calculadora de PR se despede em <time datetime="2026-12-16T00:00:00-03:00">16/12/2026</time>. Com as mudanças na Rede Marista, ela deixou de ser necessária. Obrigado por esses três anos!</p>
-  <div class="shutdown-footer">
-    <a href="rip/">Visitar o memorial</a>
-    <a href="saga/">Jogar a saga</a>
-    <span id="shutdown-timer" role="timer" aria-live="off"></span>
-  </div>
-</aside>
+<main class="card">
 
-<div class="card">
+  <header class="card-header">
+    <span class="ribbon" aria-hidden="true">Luto</span>
+    <p class="eyebrow">Em memória</p>
+    <h1>Calculadora de PR</h1>
+    <p class="years">2023 — 2026</p>
+    <p class="status">Encerrada permanentemente em <time datetime="2026-12-16">16/12/2026</time></p>
+  </header>
 
-  <div class="card-header">
-    <h1 tabindex="-1">Calculadora de PR</h1>
-    <p>Descubra quanto precisa tirar na prova de recuperação</p>
-  </div>
+  <section class="section message" aria-labelledby="luto-title">
+    <h2 class="section-label" id="luto-title">Luto e agradecimento</h2>
+    <p>Com pesar, comunicamos que a <strong>Calculadora de PR</strong> foi encerrada permanentemente. Com as mudanças recentes da Rede Marista, ela deixou de ser necessária, e sua missão está cumprida.</p>
+    <p>Foram três anos fazendo as contas de muita gente, ajudando a descobrir quanto faltava para a PR e a fechar a conta em sete. Nada disso teria sido possível sem quem usou, compartilhou e ajudou a calculadora a se manter de pé.</p>
+    <p><strong>Obrigado a todos por todos esses anos.</strong></p>
+  </section>
 
-  <div class="section">
-    <div class="section-label">Nota Semifinal</div>
-    <div class="input-row cols-3">
-      <div class="field">
-        <label for="p1">P1 / 3</label>
-        <input type="number" id="p1" min="0" max="3" step="0.1" placeholder="0.0" oninput="atualizar()">
-      </div>
-      <div class="field">
-        <label for="p2">P2 / 3</label>
-        <input type="number" id="p2" min="0" max="3" step="0.1" placeholder="0.0" oninput="atualizar()">
-      </div>
-      <div class="field">
-        <label for="ti">T.I / 1</label>
-        <input type="number" id="ti" min="0" max="1" step="0.1" placeholder="0.0" oninput="atualizar()">
-      </div>
+  <nav class="section" aria-labelledby="destinos-title">
+    <h2 class="section-label" id="destinos-title">O que ficou</h2>
+    <div class="destinations">
+      <a class="destination primary" href="rip/">
+        <span>
+          <span class="title">O Cemitério</span>
+          <span class="desc">O memorial em homenagem aos 3 anos da calculadora</span>
+        </span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="destination" href="saga/">
+        <span>
+          <span class="title">A Saga da Calculadora</span>
+          <span class="desc">O jogo que conta o fim dessa história</span>
+        </span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
     </div>
+  </nav>
 
-    <div class="semifinal-bar">
-      <span>Semifinal</span>
-      <div>
-        <span class="value" id="sf-val">0.0</span>
-        <span class="denom"> / 7.0</span>
-      </div>
-    </div>
-    <div class="track-wrap">
-      <div class="track-fill" id="sf-track"></div>
-    </div>
-  </div>
+  <footer class="card-footer">
+    <a href="https://www.instagram.com/escobarpython/" target="_blank" rel="noopener noreferrer">@escobarpython</a>
+    <span class="version">2023 — 2026</span>
+  </footer>
 
-  <div class="section">
-    <div class="section-label">1º Semestre</div>
-    <div class="input-row cols-1">
-      <div class="field">
-        <label for="s1">Nota final do 1º semestre / 10</label>
-        <input type="number" id="s1" min="0" max="10" step="0.1" placeholder="—">
-      </div>
-    </div>
-    <p class="hint">Os dois semestres precisam somar 14. Se tirou 9 no 1º, a meta do 2º é 5. Deixe vazio para usar a meta padrão de 7.</p>
-  </div>
-
-  <div class="section">
-    <div class="section-label">Pontos Adicionais</div>
-    <div class="input-row cols-2">
-      <div class="field">
-        <label for="tg">T.G / 1.5</label>
-        <input type="number" id="tg" min="0" max="1.5" step="0.1" placeholder="0.0">
-      </div>
-      <div class="field">
-        <label for="pic">PIC / 1.5</label>
-        <input type="number" id="pic" min="0" max="1.5" step="0.1" placeholder="0.0">
-      </div>
-    </div>
-    <div class="input-row cols-1">
-      <div class="field">
-        <label for="pe">P.E — Ponto Extra / 0.5</label>
-        <input type="number" id="pe" min="0" max="0.5" step="0.1" placeholder="0.0">
-      </div>
-    </div>
-  </div>
-
-  <div class="btn-section">
-    <button onclick="calcular()">Calcular →</button>
-  </div>
-
-  <div id="resultado" class="result"></div>
-
-  <div class="card-footer">
-    <a href="https://www.instagram.com/escobarpython/">@escobarpython</a>
-    <span class="version">v5 — jun 2026</span>
-  </div>
-
-</div>
-
-<script>
-function atualizar() {
-  const p1 = parseFloat(document.getElementById('p1').value) || 0;
-  const p2 = parseFloat(document.getElementById('p2').value) || 0;
-  const ti = parseFloat(document.getElementById('ti').value) || 0;
-  const sf = p1 + p2 + ti;
-  document.getElementById('sf-val').textContent = sf.toFixed(1);
-  document.getElementById('sf-track').style.width = Math.min(sf / 7 * 100, 100) + '%';
-}
-
-function calcular() {
-  const p1  = parseFloat(document.getElementById('p1').value)  || 0;
-  const p2  = parseFloat(document.getElementById('p2').value)  || 0;
-  const ti  = parseFloat(document.getElementById('ti').value)  || 0;
-  const tg  = parseFloat(document.getElementById('tg').value)  || 0;
-  const pic = parseFloat(document.getElementById('pic').value) || 0;
-  const pe  = parseFloat(document.getElementById('pe').value)  || 0;
-  // Campo vazio = considera 7 no 1º semestre (meta de 7 no 2º)
-  const s1  = parseFloat(document.getElementById('s1').value);
-  const temSem1 = !Number.isNaN(s1);
-  const sem1 = temSem1 ? s1 : 7;
-
-  const res = document.getElementById('resultado');
-
-  if (p1 > 3 || p2 > 3 || ti > 1 || tg > 1.5 || pic > 1.5 || pe > 0.5 || sem1 > 10 ||
-      [p1,p2,ti,tg,pic,pe,sem1].some(v => v < 0)) {
-    res.className = 'result show fail';
-    res.innerHTML = `
-      <div class="result-headline">Valores fora dos limites</div>
-      <div class="result-rows">
-        <div class="result-row">Verifique os campos e tente novamente.</div>
-      </div>`;
-    return;
-  }
-
-  const semifinal  = p1 + p2 + ti;
-  const extras     = tg + pic + pe;
-  const notaAtual  = semifinal + extras;
-
-  // As duas médias semestrais precisam somar 14: a meta do 2º semestre é 14 − 1º semestre
-  const meta = 14 - sem1;
-  const linhaSem1 = temSem1
-    ? `<div class="result-row"><span>1º semestre</span><span class="val">${sem1.toFixed(2)}</span></div>
-      <div class="result-row"><span>Meta do 2º semestre (14 − ${sem1.toFixed(2)})</span><span class="val">${meta.toFixed(2)}</span></div>`
-    : '';
-
-  if (notaAtual >= meta) {
-    res.className = 'result show ok';
-    res.innerHTML = `
-      <div class="pr-track-wrap"><div class="pr-track-fill" style="width:100%"></div></div>
-      <div class="result-headline">Aprovado — sem precisar da PR</div>
-      <div class="result-rows">
-        <div class="result-row"><span>Semifinal (P1+P2+T.I)</span><span class="val">${semifinal.toFixed(2)} / 7</span></div>
-        <div class="result-row"><span>Adicionais (T.G+PIC+P.E)</span><span class="val">+${extras.toFixed(2)}</span></div>
-        ${linhaSem1}
-        <div class="result-row"><span>Nota final do 2º semestre</span><span class="val">${notaAtual.toFixed(2)}</span></div>
-      </div>
-      <span class="result-tag">Parabéns</span>`;
-    return;
-  }
-
-  // 2º semestre = (semifinal + PR) / 2 + extras  →  PR = 2 × (meta − extras) − semifinal
-  const pr = 2 * (meta - extras) - semifinal;
-
-  if (pr > 7) {
-    const pct = Math.min(pr / 7 * 100, 100);
-    res.className = 'result show fail';
-    res.innerHTML = `
-      <div class="pr-track-wrap"><div class="pr-track-fill" style="width:${pct}%"></div></div>
-      <div class="result-headline">Impossível atingir a meta — precisaria de ${pr.toFixed(2)} na PR</div>
-      <div class="result-rows">
-        <div class="result-row"><span>Semifinal (P1+P2+T.I)</span><span class="val">${semifinal.toFixed(2)} / 7</span></div>
-        <div class="result-row"><span>Adicionais (T.G+PIC+P.E)</span><span class="val">+${extras.toFixed(2)}</span></div>
-        ${linhaSem1}
-        <div class="result-row"><span>PR máxima possível</span><span class="val">7.0</span></div>
-      </div>
-      <span class="result-tag">Reprovado</span>`;
-    return;
-  }
-
-  const pct = Math.round(pr / 7 * 100);
-  const hard = pr <= 3 ? 'ok' : pr <= 5.5 ? 'warn' : 'fail';
-  const tag  = pr <= 3 ? 'Tranquilo' : pr <= 5.5 ? 'Atenção' : 'Difícil';
-
-  res.className = `result show ${hard}`;
-  res.innerHTML = `
-    <div class="pr-track-wrap"><div class="pr-track-fill" style="width:${pct}%"></div></div>
-    <div class="result-headline">Precisa de <strong>${pr.toFixed(2)}</strong> na PR (máx. 7.0)</div>
-    <div class="result-rows">
-      <div class="result-row"><span>Semifinal (P1+P2+T.I)</span><span class="val">${semifinal.toFixed(2)} / 7</span></div>
-      <div class="result-row"><span>Adicionais (T.G+PIC+P.E)</span><span class="val">+${extras.toFixed(2)}</span></div>
-      ${linhaSem1}
-      <div class="result-row"><span>Nota do 2º semestre após PR</span><span class="val">${meta.toFixed(2)}</span></div>
-    </div>
-    <span class="result-tag">${tag}</span>`;
-}
-</script>
+</main>
 
 <script type="module">
   import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
